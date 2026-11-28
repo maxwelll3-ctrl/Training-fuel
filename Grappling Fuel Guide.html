@@ -1,0 +1,255 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Grappling Fuel Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one reading column; training-day timeline as the centrepiece, fast/slow carbs side by side */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #18202b;
+  --muted: #5a6574;
+  --line: #d9dee6;
+  --mat: #1f4e8c;
+  --fuel: #c77a12;
+  --fuel-soft: #fbefdc;
+  --mat-soft: #e3ecf7;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11161d; --surface: #19202a; --ink: #e8edf3; --muted: #9aa6b5; --line: #2b3542;
+    --mat: #7fb0ee; --fuel: #f0a842; --fuel-soft: #2e2416; --mat-soft: #1b2a3d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #19202a; --ink: #e8edf3; --muted: #9aa6b5; --line: #2b3542;
+  --mat: #7fb0ee; --fuel: #f0a842; --fuel-soft: #2e2416; --mat-soft: #1b2a3d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 8vw, 4rem); text-transform: uppercase; letter-spacing: 0.01em; }
+h2 { font-size: 1.9rem; text-transform: uppercase; letter-spacing: 0.02em; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+ul { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+.eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fuel); }
+section { display: flex; flex-direction: column; gap: 1rem; }
+.lede { color: var(--muted); max-width: 60ch; }
+
+header { padding-top: 3rem; display: flex; flex-direction: column; gap: 1rem; border-bottom: 3px solid var(--mat); padding-bottom: 2rem; }
+.goals { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chip { font-size: 0.9rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 999px; background: var(--mat-soft); color: var(--mat); }
+
+/* Timeline */
+.timeline { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+.timeline li:last-child { border-bottom: 1px solid var(--line); }
+.when { font-family: var(--display); font-size: 1.25rem; font-weight: 700; color: var(--mat); line-height: 1.2; }
+.what { min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.what strong { font-weight: 700; }
+.what span { color: var(--muted); }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.1rem 0.5rem; border-radius: 4px; margin-right: 0.4rem; vertical-align: 2px; }
+.tag.fast { background: var(--fuel-soft); color: var(--fuel); }
+.tag.slow { background: var(--mat-soft); color: var(--mat); }
+.tag.pro { border: 1px solid var(--line); color: var(--muted); }
+
+/* Carb columns */
+.carbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.carb { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.carb.fast { border-top: 4px solid var(--fuel); }
+.carb.slow { border-top: 4px solid var(--mat); }
+.carb .use { font-size: 0.95rem; color: var(--muted); }
+.middle { font-size: 0.95rem; color: var(--muted); }
+
+/* Week */
+.week { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.table-scroll { overflow-x: auto; }
+.week th, .week td { text-align: left; padding: 0.7rem 0.75rem 0.7rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.week th { font-family: var(--display); font-size: 1.1rem; white-space: nowrap; }
+.week td:first-child { font-weight: 700; white-space: nowrap; }
+.bar { display: inline-flex; gap: 3px; }
+.bar i { width: 10px; height: 10px; border-radius: 2px; background: var(--line); }
+.bar i.on { background: var(--fuel); }
+
+.numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.num { display: flex; flex-direction: column; gap: 0.15rem; }
+.num b { font-family: var(--display); font-size: 1.8rem; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.num span { font-size: 0.92rem; color: var(--muted); }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+.two > div { min-width: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.callout { background: var(--fuel-soft); border-radius: 10px; padding: 1.1rem 1.25rem; }
+.callout strong { color: var(--fuel); }
+
+.keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem; }
+.keys div { display: flex; flex-direction: column; gap: 0.3rem; }
+.keys h3 { color: var(--mat); }
+.keys p { color: var(--muted); font-size: 0.98rem; }
+
+footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+
+@media (max-width: 480px) {
+  .timeline li { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Nutrition for the mats</span>
+    <h1>Grappling Fuel Guide</h1>
+    <p class="lede">Carb timing, carb types and protein pairing for steady energy in class, plus how to gain weight without cutting.</p>
+    <div class="goals">
+      <span class="chip">Grappling + lifting, 3–4 days a week</span>
+      <span class="chip">Steady energy</span>
+      <span class="chip">Gain weight, mostly muscle</span>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">Training day</span>
+    <h2>When to eat what</h2>
+    <ol class="timeline">
+      <li>
+        <div class="when">2–3 hrs before</div>
+        <div class="what"><strong><span class="tag slow">Slow carbs</span><span class="tag pro">Protein</span>A normal meal</strong><span>Sweet potato with chicken, rice and eggs, oats with milk.</span></div>
+      </li>
+      <li>
+        <div class="when">30–60 min before</div>
+        <div class="what"><strong><span class="tag fast">Fast carbs only</span>Something light, if you're peckish</strong><span>A banana, a few dates, or sourdough with honey. Skip protein, fat and fibre here so nothing sits heavy in side control.</span></div>
+      </li>
+      <li>
+        <div class="when">During</div>
+        <div class="what"><strong><span class="tag fast">Fast carbs</span>For long sessions or many hard rounds</strong><span>Sip a sports drink between rounds, or have a few dates or gummies. Drink water throughout.</span></div>
+      </li>
+      <li>
+        <div class="when">Within 2 hrs after</div>
+        <div class="what"><strong><span class="tag fast">Fast + slow</span><span class="tag pro">Protein</span>Refuel and rebuild</strong><span>About 2–3 times more carbs than protein. Chocolate milk works, then a proper meal.</span></div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="eyebrow">Carb types</span>
+    <h2>Fast vs slow</h2>
+    <div class="carbs">
+      <div class="carb fast">
+        <h3>Fast-digesting</h3>
+        <p class="use">Right before, during and right after training. Quick fuel, easy on the stomach.</p>
+        <ul>
+          <li>Bananas</li>
+          <li>White rice</li>
+          <li>White bread, bagels</li>
+          <li>Honey</li>
+          <li>Dates, raisins</li>
+          <li>Rice cakes</li>
+          <li>Applesauce pouches</li>
+          <li>Oranges, grapes</li>
+          <li>Sports drinks</li>
+        </ul>
+      </div>
+      <div class="carb slow">
+        <h3>Slow-digesting</h3>
+        <p class="use">Regular meals and rest days. Steady energy that keeps you full.</p>
+        <ul>
+          <li>Oats</li>
+          <li>Sweet potatoes (boiled)</li>
+          <li>Brown rice</li>
+          <li>Wholemeal and seeded bread</li>
+          <li>Beans, lentils</li>
+          <li>Berries, apples</li>
+        </ul>
+      </div>
+    </div>
+    <p class="middle"><strong>In the middle:</strong> sourdough digests a little slower than regular white bread, and baked sweet potato digests a little faster than boiled. Both are fine an hour or so before class.</p>
+    <div class="callout"><strong>Keep it simple:</strong> sweet potatoes for meals, bananas before a roll, white rice for the meal after.</div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Your week</span>
+    <h2>Training and rest days</h2>
+    <div class="table-scroll">
+      <table class="week">
+        <thead><tr><th>Day</th><th>Carbs</th><th>Approach</th></tr></thead>
+        <tbody>
+          <tr><td>Grappling</td><td><span class="bar" aria-label="Most carbs"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>Most carbs. Follow the timing above.</td></tr>
+          <tr><td>Lifting</td><td><span class="bar" aria-label="Medium carbs"><i class="on"></i><i class="on"></i><i></i></span></td><td>A decent carb meal a few hours before, then carbs and protein after.</td></tr>
+          <tr><td>Rest</td><td><span class="bar" aria-label="Steady carbs"><i class="on"></i><i></i><i></i></span></td><td>About the same total food. More slow carbs, veg and protein, fewer quick snacks. This is when muscles recover and refill.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="middle">Try not to grapple and lift hard on the same day. If you do both, grapple first so you're fresher on the mats.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Pairing</span>
+    <h2>Carbs + protein</h2>
+    <p class="lede">Carbs refill muscle fuel, protein repairs muscle. Together they speed recovery, keep energy steady and help extra weight go to muscle. The one exception is the hour before and during rolling, when plain fast carbs sit better.</p>
+    <div class="two">
+      <div>
+        <h3>Meal pairings</h3>
+        <ul>
+          <li>Rice with chicken, beef or salmon</li>
+          <li>Oats with milk and protein or Greek yoghurt</li>
+          <li>Bagel with eggs</li>
+          <li>Pasta with mince or turkey</li>
+          <li>Toast with peanut butter</li>
+        </ul>
+      </div>
+      <div>
+        <h3>After-class snacks</h3>
+        <ul>
+          <li>Chocolate milk</li>
+          <li>Protein shake and a banana</li>
+          <li>Greek yoghurt, granola and honey</li>
+          <li>Turkey or ham sandwich on white bread</li>
+          <li>Rice cakes with peanut butter</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Gaining weight</span>
+    <h2>Eat a bit more than you burn</h2>
+    <div class="numbers">
+      <div class="num"><b>5–6</b><span>meals and snacks a day</span></div>
+      <div class="num"><b>1.6–2.2 g</b><span>protein per kg of body weight</span></div>
+      <div class="num"><b>0.25–0.5 kg</b><span>gain per week</span></div>
+      <div class="num"><b>600–800</b><span>calories in one oat, banana, PB and milk smoothie</span></div>
+    </div>
+    <ul>
+      <li>Lean on calorie-dense foods: rice, oats, pasta, nut butters, whole milk, olive oil, trail mix.</li>
+      <li>Honey is an easy add: 1 tbsp is about 17 g carbs and 64 calories. A slice of sourdough is about 20–30 g carbs.</li>
+      <li>Lift a couple of times a week so the extra weight is muscle.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">Don't skip these</span>
+    <h2>The basics that matter most</h2>
+    <div class="keys">
+      <div><h3>Hydrate</h3><p>Even mild dehydration hurts energy more than poor carb timing. Add electrolytes on long, sweaty sessions.</p></div>
+      <div><h3>Be consistent</h3><p>Eating enough every day matters more than perfect timing.</p></div>
+      <div><h3>Sleep</h3><p>It's when you recover and build muscle.</p></div>
+      <div><h3>Track it</h3><p>Weigh in a couple of mornings a week. If nothing moves in two weeks, add a snack or a smoothie.</p></div>
+    </div>
+  </section>
+
+  <footer>General guidance, not medical advice. A sports dietitian can tailor this to you.</footer>
+</div>
+
+</body></html>
